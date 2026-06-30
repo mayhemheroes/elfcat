@@ -1,0 +1,8 @@
+# elfcat in-process libFuzzer target (cargo-fuzz / libfuzzer-sys).
+project: mayhemheroes/elfcat
+target: elfcat-fuzz
+image: mayhemheroes/elfcat:latest
+
+cmds:
+  - cmd: /mayhem/elfcat-fuzz
+    libfuzzer: true

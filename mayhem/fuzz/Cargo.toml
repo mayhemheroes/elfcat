@@ -1,0 +1,23 @@
+[package]
+name = "elfcat-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2021"
+
+[package.metadata]
+cargo-fuzz = true
+
+# elfcat is a binary-only crate (no lib target), so we do not depend on it as a
+# library; the fuzz target #[path]-includes the upstream src modules directly.
+[dependencies]
+libfuzzer-sys = "0.4"
+
+# Standalone fuzz crate, not part of any parent workspace.
+[workspace]
+members = ["."]
+
+[[bin]]
+name = "elfcat-fuzz"
+path = "fuzz_targets/elfcat-fuzz.rs"
+test = false
+doc = false
